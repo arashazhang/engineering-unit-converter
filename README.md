@@ -59,8 +59,8 @@ Converts any SI input to the SI, mm-t-s, mm-kg-ms and in-lbf-s systems. The fact
 Choose whichever suits you. All three work offline once loaded.
 
 1. **Install as an app (recommended).** Open the [web app](https://arashazhang.github.io/engineering-unit-converter/) in Chrome or Edge on Windows, macOS, Linux or Android and click **Install app** (or the install icon in the address bar). On iPhone or iPad, open it in Safari, tap Share, then **Add to Home Screen**. It then opens in its own window and works without internet.
-2. **Single file.** Download `engineering-unit-converter.html` from the [latest release](https://github.com/arashazhang/engineering-unit-converter/releases/latest) and double-click it. Everything is inside that one file.
-3. **Full source.** Download the zip from the latest release, or clone the repository, and open `index.html`.
+2. **Single file.** Download [engineering-unit-converter.html](https://arashazhang.github.io/engineering-unit-converter/engineering-unit-converter.html) (right-click, Save link as) and double-click it. Everything is inside that one file.
+3. **Full source.** Click **Code → Download ZIP** on this page, or clone the repository, and open `index.html`.
 
 ## Accuracy and testing
 
