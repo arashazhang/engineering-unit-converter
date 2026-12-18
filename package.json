@@ -1,0 +1,12 @@
+{
+  "name": "engineering-unit-converter",
+  "version": "1.0.0",
+  "description": "Offline unit converter and quick-check calculators for mechanical engineering, FEA and additive manufacturing.",
+  "author": "Arash Azhang (https://arashazhang.com)",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}

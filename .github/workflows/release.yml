@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Build downloads
+        run: |
+          node tools/build-single-file.js
+          mkdir -p pkg/engineering-unit-converter
+          cp -r index.html manifest.webmanifest sw.js css js icons README.md LICENSE pkg/engineering-unit-converter/
+          (cd pkg && zip -r ../dist/engineering-unit-converter-${GITHUB_REF_NAME}.zip engineering-unit-converter)
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/engineering-unit-converter.html \
+            "dist/engineering-unit-converter-${GITHUB_REF_NAME}.zip" \
+            --title "Engineering Unit Converter $GITHUB_REF_NAME" \
+            --notes-file CHANGELOG.md

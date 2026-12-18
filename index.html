@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Unit Converter: Mechanical and Additive Manufacturing</title>
+  <meta name="description" content="Free offline unit converter and quick-check calculators for mechanical engineering, FEA and additive manufacturing (WAAM, LPBF, DED). Built by Arash Azhang.">
+  <meta name="author" content="Arash Azhang">
+  <meta name="theme-color" content="#0f3d5e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>Engineering Unit Converter</h1>
+        <p class="tagline">Mechanical · Thermal · FEA · Additive manufacturing</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="installBtn" class="btn btn-accent" hidden>Install app</button>
+      <a class="byline" href="#about" data-tab-link="about">by Arash Azhang</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-tab="convert" aria-selected="true">Converter</button>
+    <button role="tab" class="tab" data-tab="calc">AM and weld calculators</button>
+    <button role="tab" class="tab" data-tab="fea">FEA unit systems</button>
+    <button role="tab" class="tab" data-tab="review">Review checklist</button>
+    <button role="tab" class="tab" data-tab="about">About the author</button>
+  </nav>
+
+  <main>
+    <section id="tab-convert" class="panel active" role="tabpanel">
+      <div class="converter">
+        <aside class="cat-list">
+          <input id="catSearch" type="search" placeholder="Search a unit or quantity, e.g. ksi, J/mm, cfh" aria-label="Search units">
+          <div id="catGroups"></div>
+        </aside>
+        <div class="conv-main">
+          <h2 id="catTitle"></h2>
+          <div class="conv-input">
+            <label>Value
+              <input id="convValue" type="text" inputmode="decimal" value="1" autocomplete="off">
+            </label>
+            <label>From unit
+              <select id="convFrom"></select>
+            </label>
+            <label>To unit
+              <select id="convTo"></select>
+            </label>
+            <button id="swapBtn" class="btn" title="Swap units" aria-label="Swap units">⇄</button>
+          </div>
+          <div class="conv-result">
+            <span id="convResult"></span>
+            <button id="copyResult" class="btn btn-small">Copy</button>
+          </div>
+          <p id="catNote" class="note"></p>
+          <h3>All units</h3>
+          <table class="results">
+            <thead><tr><th>Unit</th><th>Value</th><th></th></tr></thead>
+            <tbody id="convTable"></tbody>
+          </table>
+          <p class="muted small">Numbers accept scientific notation, for example 2.1e5. Results show six significant figures; click Copy for full precision.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-calc" class="panel" role="tabpanel">
+      <p class="intro">Quick checks for the numbers that appear in AM and welding procedures, reports and FEA inputs. Each card states its formula and assumptions. Use them to check an evaluation, not to replace a qualified procedure.</p>
+      <div class="material-bar">
+        <label>Material for density and properties
+          <select id="matSelect"></select>
+        </label>
+        <span class="muted small">Indicative room-temperature values. AM properties depend on process, orientation and heat treatment.</span>
+      </div>
+      <div class="cards" id="calcCards"></div>
+      <h3>Indicative material properties</h3>
+      <div class="table-wrap">
+        <table class="results" id="matTable"></table>
+      </div>
+    </section>
+
+    <section id="tab-fea" class="panel" role="tabpanel">
+      <p class="intro">FEA solvers such as Abaqus have no built-in units. Every input must belong to one consistent system, or the model runs and gives wrong answers. Enter an SI value and read it in each system.</p>
+      <div class="conv-input">
+        <label>Quantity
+          <select id="feaQty"></select>
+        </label>
+        <label>Value in SI
+          <input id="feaValue" type="text" inputmode="decimal" value="7850" autocomplete="off">
+        </label>
+        <span id="feaSiUnit" class="unit-chip"></span>
+      </div>
+      <table class="results">
+        <thead><tr><th>Unit system</th><th>Value</th><th>Unit</th><th>Factor from SI</th><th></th></tr></thead>
+        <tbody id="feaTable"></tbody>
+      </table>
+      <h3>Consistent systems at a glance (steel example)</h3>
+      <div class="table-wrap">
+        <table class="results" id="feaSteel"></table>
+      </div>
+      <p class="muted small">Temperatures are in K or °C in every system. If a model uses °F, every per-degree property (α, cp, k, film coefficient) must be converted for the 5/9 degree size as well.</p>
+    </section>
+
+    <section id="tab-review" class="panel" role="tabpanel">
+      <p class="intro">Essential points to review before you sign off a calculation, an FEA model or an AM build parameter set. Tick items as you go; ticks are saved on this device only.</p>
+      <div class="review-actions">
+        <button id="resetChecks" class="btn btn-small">Clear ticks</button>
+        <button id="printChecks" class="btn btn-small">Print checklist</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+
+    <section id="tab-about" class="panel" role="tabpanel">
+      <div class="about">
+        <div class="about-card">
+          <h2>Arash Azhang</h2>
+          <p class="role">Mechanical and manufacturing engineer · MSc (Distinction), Cranfield University</p>
+          <p>I am a mechanical and manufacturing engineer with more than 12 years of experience across aerospace, biomedical devices and advanced manufacturing. My specialism is <strong>wire arc additive manufacturing (WAAM)</strong>, <strong>finite element analysis (FEA)</strong> and <strong>residual stress</strong>: predicting, measuring and controlling the distortion and stress that limit metal AM parts in service.</p>
+          <p>I built this converter because unit errors are among the most common and most expensive mistakes I have seen in engineering calculations and simulation: a specific heat entered in J/(kg·K) in an mm-t-s model, a toughness value in ksi·√in read as MPa·√m, or a heat input calculated without the arc efficiency. This tool puts the conversions and the checks that catch those errors in one place, and it works offline.</p>
+          <h3>What I bring</h3>
+          <ul>
+            <li><strong>Additive manufacturing:</strong> WAAM process development, deposition strategy and distortion control.</li>
+            <li><strong>Simulation:</strong> thermo-mechanical FEA in Abaqus with custom Fortran heat-source subroutines; residual stress prediction validated against measurement.</li>
+            <li><strong>Structural integrity:</strong> fracture and fatigue assessment of flawed components using the BS 7910 approach.</li>
+            <li><strong>Engineering software:</strong> Python, MATLAB and browser-based tools that make assessments faster and easier to repeat.</li>
+          </ul>
+          <h3>Education</h3>
+          <ul>
+            <li><strong>MSc Metal Additive Manufacturing, Cranfield University:</strong> Distinction and Course Director's Prize. Thesis on thermo-mechanical FEA of Invar-copper bi-material WAAM within the EU MULTI-FUN project.</li>
+            <li><strong>MSc Biomedical Engineering:</strong> FEA and experimental study of pre-deformation effects on orthopaedic implant performance and fatigue life.</li>
+            <li><strong>BSc Mechanical Engineering.</strong></li>
+          </ul>
+          <h3>Get in touch</h3>
+          <p>I welcome conversations about engineering roles, collaborations and feedback on this tool.</p>
+          <div class="links">
+            <a class="btn btn-accent" href="https://arashazhang.com" target="_blank" rel="noopener">Website</a>
+            <a class="btn" href="https://www.linkedin.com/in/arash-azhang" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/arashazhang" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://github.com/arashazhang/engineering-unit-converter/issues" target="_blank" rel="noopener">Report an issue</a>
+          </div>
+        </div>
+        <div class="about-card small-card">
+          <h3>About this tool</h3>
+          <ul>
+            <li><span id="countCats"></span> quantities and <span id="countUnits"></span> units, with exact definitions where they exist.</li>
+            <li>Calculators for LPBF energy density, arc heat input (BS EN 1011-1), WAAM deposition rate, build time, thermal stress and shaft power.</li>
+            <li>Consistent FEA unit systems derived from dimensional analysis, so every factor is computed rather than typed.</li>
+            <li>Automated tests check the conversions against published values on every change.</li>
+            <li>Runs entirely in your browser. No data leaves your device. Installable and usable offline.</li>
+          </ul>
+          <p class="muted small">Version <span id="appVersion"></span> · MIT licence · Provided for checking and education. Verify safety-critical values against the governing standard or certified data.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Engineering Unit Converter · built by <a href="https://arashazhang.com" target="_blank" rel="noopener">Arash Azhang</a>, mechanical and manufacturing engineer (WAAM, FEA, residual stress)</span>
+    <span><a href="https://github.com/arashazhang/engineering-unit-converter" target="_blank" rel="noopener">Source on GitHub</a></span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/units.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/review.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
