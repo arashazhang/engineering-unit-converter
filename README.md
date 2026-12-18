@@ -7,6 +7,8 @@
 
 **Open the app:** https://arashazhang.github.io/engineering-unit-converter/
 
+![Engineering Unit Converter showing a stress conversion from MPa to ksi](docs/screenshot.jpg)
+
 Built by [Arash Azhang](https://arashazhang.com), mechanical and manufacturing engineer specialising in wire arc additive manufacturing (WAAM), finite element analysis (FEA) and residual stress.
 
 ## Why this exists
